@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Estimate your academic performance and explore ways to improve with a transparent scoring model.">
+  <title>StudySignal | Student Performance Predictor</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="model.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topline">
+      <a class="brand" href="#top"><span class="brand-icon" aria-hidden="true">▂▅▇</span> StudySignal</a>
+      <nav aria-label="Main navigation">
+        <a href="#predictor">Predictor</a><a href="#history">History</a><a href="#method">Scoring guide</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell" id="top">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> ACADEMIC PERFORMANCE</p>
+        <h1 id="title">Student Performance<br>Predictor</h1>
+        <p>See how your marks and study habits add up, and find out where a change could improve your estimated score.</p>
+        <a class="hero-link" href="#predictor">Explore your score</a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-grid"></div><div class="art-orbit"></div>
+        <div class="art-bars"><i></i><i></i><i></i><i></i><i></i></div>
+        <b class="star star-a">+</b><b class="star star-b">+</b><b class="star star-c">+</b>
+      </div>
+    </section>
+    <div class="workbench" id="predictor">
+      <section class="card input-card" aria-labelledby="inputs-heading">
+        <div class="card-heading">
+          <div><h2 id="inputs-heading">Performance inputs</h2><p>Enter your latest marks and study habits.</p></div>
+          <button class="button subtle" type="button" id="sample">Load sample</button>
+        </div>
+        <form id="prediction-form">
+          <div class="fields" id="fields"></div>
+          <div class="form-actions">
+            <button class="button primary" type="submit">Calculate prediction</button>
+            <button class="button text-button" type="reset">Reset</button>
+          </div>
+        </form>
+      </section>
+      <section class="card result-card" aria-labelledby="result-heading">
+        <div class="card-heading"><div><h2 id="result-heading">Predicted performance</h2><p id="result-description">Sample preview · Calculate to save a result.</p></div></div>
+        <div class="score-area">
+          <div class="gauge" id="gauge" aria-hidden="true"><div class="gauge-center"><strong id="score">–</strong><small>out of 100</small></div></div>
+          <div><div class="grade" id="grade"></div><p id="band"></p></div>
+        </div>
+        <p id="announcement" class="sr-only" role="status"></p>
+        <div class="breakdown">
+          <h3>Factor breakdown</h3><p>Each bar shows the share of its available points earned.</p>
+          <ul class="bars" id="bars" aria-label="Score contributions"></ul>
+        </div>
+      </section>
+    </div>
+    <section class="card insights" aria-labelledby="insights-heading">
+      <h2 id="insights-heading">Where to focus</h2>
+      <p class="section-intro">Based on your displayed prediction.</p>
+      <ul id="insight-list"></ul>
+    </section>
+    <section class="card history" id="history" aria-labelledby="history-heading">
+      <div class="card-heading">
+        <div><h2 id="history-heading">Prediction history</h2><p>Saved in this browser. Select a past result to review its inputs.</p></div>
+        <button class="button subtle" id="clear" type="button" disabled>Clear history</button>
+      </div>
+      <p id="storage-status" role="status" hidden></p>
+      <p id="history-empty">Your saved predictions will appear here.</p>
+      <ol id="history-list"></ol>
+    </section>
+    <section class="card methodology" id="method" aria-labelledby="method-heading">
+      <h2 id="method-heading">How the prediction works</h2>
+      <p>StudySignal adds the weighted points from six inputs and rounds the total to one decimal place before assigning a grade. This classroom model uses fixed rules and has no measured prediction accuracy.</p>
+      <dl id="weights"></dl>
+      <p>Study time earns its full 10 points at 15 hours per week. More hours earn the same points.</p>
+      <p id="grade-guide"></p>
+    </section>
+  </main>
+  <footer class="shell"><strong>StudySignal</strong><span>Student Performance Predictor · Mini-project</span></footer>
+</body>
+</html>
